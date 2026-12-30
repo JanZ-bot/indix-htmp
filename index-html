@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond the Unknown</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #030305;
+  color: #eee;
+  font-family: Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background: radial-gradient(ellipse at 50% 70%,
+    #171323, #08080e 55%, #020204);
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; }
+  to { opacity: .85; }
+}
+
+/* Moving moon */
+.moon {
+  position: fixed;
+  top: 15%;
+  left: -100px;
+  width: 75px;
+  height: 75px;
+  background: #e9e9df;
+  border-radius: 50%;
+  box-shadow: 0 0 30px #ffffff44, 0 0 80px #ffffff19;
+  animation: moonMove 65s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.moon:after {
+  content: "";
+  position: absolute;
+  background: #09080e;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  left: 22px;
+  top: -9px;
+}
+
+@keyframes moonMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 200px)); }
+}
+
+.container {
+  width: 90%;
+  max-width: 650px;
+  margin: auto;
+  padding: 85px 0;
+  text-align: center;
+}
+
+.tag {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #aaa5bd;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 60px);
+  font-weight: normal;
+  margin: 25px 0 15px;
+}
+
+.subtitle {
+  color: #9995a6;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.line {
+  width: 65px;
+  height: 1px;
+  background: #777087;
+  margin: 35px auto;
+}
+
+.story-box, .owner-box {
+  margin-top: 45px;
+  padding: 28px 20px;
+  background: #12111acb;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+  text-align: left;
+}
+
+h2 {
+  text-align: center;
+  font-weight: normal;
+  margin-bottom: 15px;
+}
+
+.description {
+  text-align: center;
+  color: #9995a6;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin: 20px 0 9px;
+  font-size: 13px;
+  color: #c2bdce;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  background: #09080e;
+  border: 1px solid #302b3c;
+  border-radius: 6px;
+  color: white;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+input:focus, textarea:focus {
+  border-color: #aaa0c8;
+}
+
+textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 5px;
+  background: #d5d0df;
+  color: #111018;
+  font-family: inherit;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: white;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.quote {
+  margin-top: 60px;
+  color: #aaa5b8;
+  line-height: 1.9;
+  font-style: italic;
+}
+
+.footer {
+  margin-top: 65px;
+  color: #625e70;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+/* KEEPER'S STAR */
+.keeper-area {
+  margin-top: 45px;
+  text-align: center;
+}
+
+.keeper-star {
+  display: none;
+  width: 90px;
+  height: 90px;
+  margin: auto;
+  font-size: 65px;
+  color: #fff;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  animation: shining 2s infinite alternate;
+  filter: drop-shadow(0 0 10px white);
+}
+
+.keeper-star.active {
+  display: block;
+}
+
+@keyframes shining {
+  from {
+    filter: drop-shadow(0 0 5px white);
+    transform: scale(.95);
+  }
+  to {
+    filter: drop-shadow(0 0 25px white)
+            drop-shadow(0 0 45px #aaa0ff);
+    transform: scale(1.12);
+  }
+}
+
+.keeper-caption {
+  color: #aaa5bd;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+/* OWNER PANEL */
+#ownerPanel {
+  display: none;
+}
+
+.message {
+  background: #09080e;
+  border: 1px solid #ffffff20;
+  padding: 15px;
+  border-radius: 7px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.message small {
+  color: #aaa5bd;
+}
+
+.message p {
+  margin-top: 10px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.delete-btn {
+  background: #38252b;
+  color: #fff;
+  margin-top: 12px;
+}
+
+.close-btn {
+  background: #292535;
+  color: white;
+}
+
+.notice {
+  color: #9995a6;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+#status {
+  text-align: center;
+  color: #bdb5d2;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+@media(max-width:480px) {
+  .container { padding-top: 85px; }
+  .story-box, .owner-box { padding: 22px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky"></div>
+<div id="stars"></div>
+<div class="moon"></div>
+
+<main class="container">
+
+  <div class="tag">✦ A PLACE BEYOND THE UNKNOWN ✦</div>
+
+  <h1>Tell Your Story.</h1>
+
+  <p class="subtitle">
+    Behind every silent soul, there is a story nobody knows.
+    Behind every smile, there are sacrifices nobody sees.
+  </p>
+
+  <div class="line"></div>
+
+  <section class="story-box">
+    <h2>What Have You Been Through?</h2>
+
+    <p class="description">
+      Tell all your sacrifices, struggles, silent battles,
+      dreams, and everything you've kept inside.
+      This is your space.
+    </p>
+
+    <form id="storyForm">
+
+      <label>Your name (optional)</label>
+      <input id="visitorName" maxlength="60"
+        placeholder="Anonymous soul...">
+
+      <label>What sacrifices have you made?</label>
+      <textarea id="sacrifice" maxlength="3000"
+        placeholder="Tell your story..." required></textarea>
+
+      <label>What have you lost along the way?</label>
+      <textarea id="lost" maxlength="3000"
+        placeholder="Some things are hard to explain..."></textarea>
+
+      <label>What are you still fighting for?</label>
+      <textarea id="dreams" maxlength="3000"
+        placeholder="Your dreams, your peace, your future..."></textarea>
+
+      <label>Something you've never told anyone...</label>
+      <textarea id="secret" maxlength="3000"
+        placeholder="Let your thoughts find their words..."></textarea>
+
+      <p class="notice">
+        Your submission is private from other visitors,
+        but the website owner can read it.
+      </p>
+
+      <button id="submitBtn" type="submit">
+        RELEASE YOUR WORDS ✦
+      </button>
+
+      <p id="status"></p>
+    </form>
+  </section>
+
+  <!-- OWNER'S SECRET STAR -->
+  <div class="keeper-area">
+    <button class="keeper-star" id="keeperStar"
+      aria-label="Open the Keeper's Star">✦</button>
+
+    <p class="keeper-caption">THE KEEPER'S STAR</p>
+  </div>
+
+  <!-- OWNER LOGIN -->
+  <section class="owner-box" id="loginPanel"
+    style="display:none">
+
+    <h2>Beyond the Hidden Door</h2>
+
+    <p class="description">
+      Only the keeper may enter.
+    </p>
+
+    <label>Owner email</label>
+    <input id="ownerEmail" type="email"
+      placeholder="jandymerenillo2@gmail.com">
+
+    <label>Private password</label>
+    <input id="ownerPassword" type="password"
+      placeholder="Peace">
+
+    <button id="loginBtn">UNLOCK THE UNKNOWN</button>
+    <button class="close-btn" id="closeLogin">CLOSE</button>
+    <p id="loginStatus"></p>
+  </section>
+
+  <!-- OWNER DASHBOARD -->
+  <section class="owner-box" id="ownerPanel">
+    <h2>✦ The Keeper's Collection ✦</h2>
+
+    <p class="description">
+      Every message left beneath the stars.
+    </p>
+
+    <div id="messages">
+      Loading messages...
+    </div>
+
+    <button class="close-btn" id="logoutBtn">LOCK THE DOOR</button>
+  </section>
+
+  <div class="quote">
+    "Not every sacrifice makes a sound.<br>
+    Not every struggle leaves a mark.<br>
+    And not every story gets told."
+  </div>
+
+  <div class="line"></div>
+
+  <div class="footer">
+    BEYOND THE UNKNOWN · 2026
+  </div>
+
+</main>
+
+<!-- Firebase -->
+<script type="module">
+
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy,
+  deleteDoc,
+  doc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+/* ===================================
+   PUT YOUR FIREBASE CONFIGURATION HERE
+=================================== */
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.firebasestorage.app",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+/* PUT YOUR OWNER EMAIL HERE */
+const OWNER_EMAIL = "your-email@example.com";
+
+/* =================================== */
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const messagesRef = collection(db, "messages");
+
+const star = document.getElementById("keeperStar");
+const loginPanel = document.getElementById("loginPanel");
+const ownerPanel = document.getElementById("ownerPanel");
+
+let isOwner = false;
+
+/* Stars */
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+  const s = document.createElement("div");
+  s.className = "star";
+  s.style.left = Math.random() * 100 + "%";
+  s.style.top = Math.random() * 100 + "%";
+  s.style.animationDelay = Math.random() * 5 + "s";
+  stars.appendChild(s);
+}
+
+/* Show glowing star */
+star.classList.add("active");
+
+/* Visitor submissions */
+document.getElementById("storyForm")
+.addEventListener("submit", async (e) => {
+
+  e.preventDefault();
+
+  const btn = document.getElementById("submitBtn");
+  const status = document.getElementById("status");
+
+  btn.disabled = true;
+  status.textContent = "Sending your words into the night...";
+
+  try {
+    await addDoc(messagesRef, {
+      name: document.getElementById("visitorName").value.trim()
+        || "Anonymous soul",
+
+      sacrifice: document.getElementById("sacrifice").value.trim(),
+      lost: document.getElementById("lost").value.trim(),
+      dreams: document.getElementById("dreams").value.trim(),
+      secret: document.getElementById("secret").value.trim(),
+
+      createdAt: serverTimestamp()
+    });
+
+    e.target.reset();
+    status.textContent =
+      "✦ Your words have reached the stars. Thank you.";
+
+  } catch (error) {
+    console.error(error);
+    status.textContent =
+      "Unable to send your message. Please try again.";
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* Open secret door */
+star.addEventListener("click", () => {
+  if (isOwner) {
+    ownerPanel.style.display = "block";
+    loadMessages();
+  } else {
+    loginPanel.style.display = "block";
+  }
+});
+
+/* Close login */
+document.getElementById("closeLogin")
+.addEventListener("click", () => {
+  loginPanel.style.display = "none";
+});
+
+/* Owner authentication */
+document.getElementById("loginBtn")
+.addEventListener("click", async () => {
+
+  const email = document.getElementById("ownerEmail")
+    .value.trim().toLowerCase();
+
+  const password = document.getElementById("ownerPassword").value;
+  const status = document.getElementById("loginStatus");
+
+  if (email !== OWNER_EMAIL.toLowerCase()) {
+    status.textContent = "Access denied.";
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    status.textContent = "Incorrect login or access unavailable.";
+  }
+});
+
+/* Authentication state */
+onAuthStateChanged(auth, async (user) => {
+
+  isOwner = !!user &&
+    user.email?.toLowerCase() === OWNER_EMAIL.toLowerCase();
+
+  if (isOwner) {
+    loginPanel.style.display = "none";
+    ownerPanel.style.display = "block";
+    await loadMessages();
+  } else {
+    ownerPanel.style.display = "none";
+  }
+});
+
+/* Load private messages */
+async function loadMessages() {
+
+  if (!isOwner) return;
+
+  const area = document.getElementById("messages");
+  area.textContent = "Loading...";
+
+  try {
+
+    const q = query(messagesRef, orderBy("createdAt", "desc"));
+    const snapshot = await getDocs(q);
+
+    area.replaceChildren();
+
+    if (snapshot.empty) {
+      area.textContent = "No messages have arrived yet.";
+      return;
+    }
+
+    snapshot.forEach((item) => {
+
+      const data = item.data();
+
+      const card = document.createElement("div");
+      card.className = "message";
+
+      const name = document.createElement("small");
+      name.textContent = "✦ " + data.name;
+
+      card.appendChild(name);
+
+      const fields = [
+        ["Sacrifices", data.sacrifice],
+        ["What they lost", data.lost],
+        ["What they fight for", data.dreams],
+        ["Unspoken words", data.secret]
+      ];
+
+      fields.forEach(([heading, value]) => {
+
+        if (!value) return;
+
+        const h = document.createElement("p");
+        h.style.color = "#aaa5bd";
+        h.textContent = heading;
+
+        const p = document.createElement("p");
+        p.textContent = value;
+
+        card.appendChild(h);
+        card.appendChild(p);
+      });
+
+      const del = document.createElement("button");
+      del.className = "delete-btn";
+      del.textContent = "DELETE MESSAGE";
+
+      del.addEventListener("click", async () => {
+        if (!isOwner) return;
+
+        if (confirm("Delete this message permanently?")) {
+          await deleteDoc(doc(db, "messages", item.id));
+          await loadMessages();
+        }
+      });
+
+      card.appendChild(del);
+      area.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error(error);
+    area.textContent = "Unable to load messages.";
+  }
+}
+
+/* Logout */
+document.getElementById("logoutBtn")
+.addEventListener("click", async () => {
+  await signOut(auth);
+  ownerPanel.style.display = "none";
+  loginPanel.style.display = "none";
+});
+
+</script>
+</body>
+</html>
